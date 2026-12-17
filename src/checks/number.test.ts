@@ -28,6 +28,7 @@ describe('checks/number', () => {
     expect(isInfinite(123e4 / 12.3)).toBe(false);
     expect(isInfinite(Number.MAX_SAFE_INTEGER)).toBe(false);
     expect(isInfinite(Number.MIN_SAFE_INTEGER)).toBe(false);
+    expect(isInfinite(NaN)).toBe(false);
   });
 
   it('`isInteger` should correctly evaluate values', () => {
@@ -41,6 +42,9 @@ describe('checks/number', () => {
     expect(isFloat(-1.23)).toBe(true);
     expect(isFloat(1)).toBe(false);
     expect(isFloat(-1)).toBe(false);
+    expect(isFloat(NaN)).toBe(false);
+    expect(isFloat(Number.POSITIVE_INFINITY)).toBe(false);
+    expect(isFloat(Number.NEGATIVE_INFINITY)).toBe(false);
   });
 
   it('`isEven` should correctly evaluate values', () => {

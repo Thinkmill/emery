@@ -1,18 +1,17 @@
 import { UnaryPredicate } from '../types';
 
-import { negate } from './utils';
-
 /** Checks whether a number is a finite */
 export const isFinite: UnaryPredicate<number> = Number.isFinite;
 
 /** Checks whether a number is a infinite */
-export const isInfinite = negate(isFinite);
+export const isInfinite = (value: number) =>
+  value === Number.POSITIVE_INFINITY || value === Number.NEGATIVE_INFINITY;
 
 /** Checks whether a number is an integer */
 export const isInteger: UnaryPredicate<number> = Number.isInteger;
 
 /** Checks whether a number is a float */
-export const isFloat = negate(isInteger);
+export const isFloat = (value: number) => isFinite(value) && !isInteger(value);
 
 /** Checks whether a number is even. */
 export const isEven = (value: number) => value % 2 === 0;
